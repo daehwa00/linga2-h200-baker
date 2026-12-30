@@ -363,8 +363,20 @@ def work(rank, mode):
 
 
 if __name__ == "__main__":
-    toolkit()
     import torch
+
+    print(
+        "torch",
+        torch.__version__,
+        "CUDA",
+        torch.version.cuda,
+        "nvcc",
+        shutil.which("nvcc"),
+        "g++",
+        shutil.which("g++"),
+        flush=True,
+    )
+    toolkit()
 
     if sys.argv[1] == "compile":
         compile_kernels()

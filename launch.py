@@ -168,7 +168,11 @@ class Job:
             with futures.ThreadPoolExecutor(16) as pool:
                 list(pool.map(chunk, range((info["size"] + BLOCK - 1) // BLOCK)))
         with p.open("rb") as f:
-            assert hashlib.file_digest(f, "sha256").hexdigest() == info["sha"]
+            digest = hashlib.sha256()
+            for chunk_data in iter(lambda: f.read(BLOCK), b""):
+                self.check()
+                digest.update(chunk_data)
+            assert digest.hexdigest() == info["sha"]
         if key == "runtime.zip":
             with zipfile.ZipFile(p) as z:
                 assert all(
@@ -205,6 +209,7 @@ class Job:
             self.check()
             time.sleep(2)
         self.phase = "staging"
+        print("Python", sys.version.split()[0], flush=True)
         for fn in (self.meter_loop, self.watchdog):
             threading.Thread(target=fn, daemon=True).start()
         plan = json.loads(PLAN.read_bytes())
@@ -215,6 +220,12 @@ class Job:
         prep = subprocess.Popen(
             [sys.executable, "-Bu", "farm.py", "compile"], start_new_session=True
         )
+
+        def observe_compile():
+            if prep.wait() != 0:
+                self.cancel("CUDA build failed")
+
+        threading.Thread(target=observe_compile, daemon=True).start()
         try:
             self.download("core.pt", plan["core.pt"])
             self.phase = "compile"
