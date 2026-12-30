@@ -1,0 +1,18 @@
+{
+  "runtime.zip": {
+    "size": 153096,
+    "sha": "ae61874cbb98dcd93db1fc7343360e14d66ad42e5acd29b4ad0bc5825b30a92e"
+  },
+  "passages.json": {
+    "size": 46170,
+    "sha": "1866e19197b4adde973873ef1c7e4de0a98632f14952a70953dd2e2b0f67abd3"
+  },
+  "half_life.json": {
+    "size": 16872,
+    "sha": "1c8fe08fa5e4697245f8d5e3b8ed0cb6e2dbe88826da9937a1a704600ae7699f"
+  },
+  "core.pt": {
+    "size": 3943861144,
+    "sha": "a76e796a3a387df01e23a6dcd7ab2134bae50ca2581975fdc848537f1c0d9884"
+  }
+}
